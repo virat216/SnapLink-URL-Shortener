@@ -1,4 +1,4 @@
-package com.virat.snaplink.dto;
+package com.virat.snaplink.common;
 
 import lombok.*;
 

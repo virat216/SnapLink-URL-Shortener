@@ -1,6 +1,6 @@
 package com.virat.snaplink.controller;
 
-import com.virat.snaplink.dto.ApiResponse;
+import com.virat.snaplink.common.ApiResponse;
 import com.virat.snaplink.dto.auth.RegisterRequest;
 import com.virat.snaplink.dto.auth.UserResponse;
 import com.virat.snaplink.entity.User;

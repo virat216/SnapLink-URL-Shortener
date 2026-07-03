@@ -1,6 +1,6 @@
 package com.virat.snaplink.exception;
 
-import com.virat.snaplink.dto.ApiResponse;
+import com.virat.snaplink.common.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
