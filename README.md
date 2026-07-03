@@ -264,7 +264,7 @@ Coming Soon
 
 GitHub: https://github.com/virat216
 
-LinkedIn: *(Add your LinkedIn URL here)*
+LinkedIn: https://www.linkedin.com/in/viratjaiswal216/
 
 ---
 
