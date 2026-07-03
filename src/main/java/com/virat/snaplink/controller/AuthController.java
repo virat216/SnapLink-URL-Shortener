@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.virat.snaplink.dto.auth.LoginResponse;
+import com.virat.snaplink.dto.auth.LoginRequest;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -35,6 +37,23 @@ public class AuthController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(apiResponse);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<LoginResponse>> login(
+            @Valid @RequestBody LoginRequest request
+    ) {
+
+        LoginResponse response = userService.login(request);
+
+        ApiResponse<LoginResponse> apiResponse =
+                ApiResponse.<LoginResponse>builder()
+                        .success(true)
+                        .message("Login successful.")
+                        .data(response)
+                        .build();
+
+        return ResponseEntity.ok(apiResponse);
     }
 
 }

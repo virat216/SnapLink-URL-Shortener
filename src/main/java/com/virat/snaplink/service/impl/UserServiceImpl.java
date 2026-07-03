@@ -8,10 +8,14 @@ import com.virat.snaplink.enums.Role;
 import com.virat.snaplink.exception.EmailAlreadyExistsException;
 import com.virat.snaplink.mapper.UserMapper;
 import com.virat.snaplink.repository.UserRepository;
+import com.virat.snaplink.security.jwt.JwtService;
 import com.virat.snaplink.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +24,9 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     @Override
     public User register(RegisterRequest request) {
@@ -39,6 +46,23 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public LoginResponse login(LoginRequest request) {
-        return null;
+
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getEmail(),
+                        request.getPassword()
+                )
+        );
+
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("User not found."));
+
+        String token = jwtService.generateToken(user);
+
+        return LoginResponse.builder()
+                .accessToken(token)
+                .user(userMapper.toUserResponse(user))
+                .build();
     }
 }
