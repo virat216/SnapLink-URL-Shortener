@@ -29,7 +29,7 @@ public class ShortUrl extends BaseEntity {
     @Column(nullable = false, unique = true, length = 10)
     private String shortCode;
 
-    @Column
+    @Column(length = 255)
     private String title;
 
     @Builder.Default
